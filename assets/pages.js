@@ -173,16 +173,7 @@ ${contactHome()}
 <section class="c3-map n-rv">
 <div class="c3-map-wrap">
 <div id="ctMap" class="ct2-map-canvas" role="region" aria-label="${T('Office location','موقع المكتب')}"></div>
-<div class="c3-map-card">
-<div class="c3-map-logo"><img src="assets/img/map-pin.png" alt="CompuTrack" width="40" height="50"></div>
-<h2 class="h5">CompuTrack</h2>
-<p>${T('10 Geziret Al Arab Street, Mohandessin, Giza','10 شارع جزيرة العرب، المهندسين، الجيزة')}</p>
-<div class="c3-map-acts">
-<a class="go" href="${G}" target="_blank" rel="noopener">${T('Open in Google Maps','افتح في خرائط جوجل')}</a>
-<a class="c3-dir" href="${GD}" target="_blank" rel="noopener"><i class="bi bi-sign-turn-right"></i> ${T('Get directions','الاتجاهات')}</a>
-</div>
-</div>
-</div>
+
 </section>`;
 all('.c3-form .ct .row.g-3.mb-3, .c3-form .cq').forEach(e=>e.remove());
 const ct=q('.c3-form .ct');
