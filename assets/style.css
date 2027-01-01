@@ -12047,99 +12047,640 @@ main .row:has(> div > .sv) {
         animation: none
     }
 }
-/* ================================
-   Responsive Improvements
-================================ */
+/* ============================================================
+   RESPONSIVE FIXES — append this block to the END of your CSS
+   ============================================================ */
 
-/* Tablets */
-@media (max-width: 991px) {
-
-    section {
-        padding: 4rem 0;
-    }
-
-    .hs {
-        min-height: 700px;
-        height: auto;
-    }
-
-    .pic {
-        height: 350px;
-    }
-
-    .stick {
-        position: relative;
-        top: auto;
-        height: 350px;
-    }
-
-    .mp {
-        display: none !important;
+/* 1. Prevent horizontal overflow safely */
+html, body {
+    overflow-x: hidden;
+}
+@supports (overflow: clip) {
+    html, body {
+        overflow-x: clip;
     }
 }
 
-/* Mobile */
+/* 2. Mega-menu: fluid width on tablet/mobile */
+.mp {
+    width: min(520px, calc(100vw - 2rem));
+    max-width: calc(100vw - 1.5rem);
+}
+@media (max-width: 1199px) {
+    .mp {
+        position: static;
+        display: none;
+        width: 100%;
+        max-width: none;
+        grid-template-columns: 1fr;
+        border-radius: 14px;
+        box-shadow: none;
+        border-top: 0;
+        border-inline-start: 3px solid var(--c);
+        padding: .5rem;
+        margin: .25rem 0 .5rem;
+    }
+    .mg.open .mp {
+        display: grid;
+    }
+    .mg > .nav-link::after {
+        content: "\F282";
+        font-family: "bootstrap-icons";
+        float: inline-end;
+        font-size: .7rem;
+        opacity: .6;
+        transition: .3s;
+    }
+    .mg.open > .nav-link::after {
+        rotate: 180deg;
+    }
+}
+
+/* 3. Search dialog & search bar */
+#sd {
+    width: min(560px, 92vw);
+    max-height: 85vh;
+    overflow: auto;
+}
+.tsearch {
+    max-width: min(420px, 100%);
+    min-width: 0;
+}
+.tsearch span {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.top .container {
+    flex-wrap: nowrap;
+    min-width: 0;
+}
+@media (max-width: 991px) {
+    .top .container {
+        gap: .5rem;
+    }
+    .tsearch {
+        flex: 1 1 100%;
+    }
+}
 @media (max-width: 575px) {
-
-    body {
-        overflow-x: hidden;
+    .nav-x .top {
+        padding: .3rem 0;
     }
-
-    section {
-        padding: 3rem 0;
+    .tsearch {
+        padding: .25rem .3rem .25rem .8rem;
     }
-
-    .hero,
-    .hs {
-        min-height: 600px;
-        height: auto;
+    [dir=rtl] .tsearch {
+        padding: .25rem .8rem .25rem .3rem;
     }
-
-    .tx h1,
-    .hero h1 {
-        font-size: 2rem;
+    .tsearch span {
+        font-size: .8rem;
     }
+}
 
-    .pic {
-        height: auto;
-        aspect-ratio: 4 / 3;
+/* 4. Navbar container padding + tools wrapping */
+.nav-x .container-fluid {
+    padding-inline: clamp(.75rem, 3vw, 2rem);
+}
+@media (max-width: 575px) {
+    .nav-x .navbar .container {
+        flex-wrap: wrap;
+        row-gap: .4rem;
     }
+    .nav-x .tools {
+        gap: .3rem !important;
+        margin-inline-start: auto;
+    }
+    .lsw span {
+        min-width: 26px;
+        height: 28px;
+        line-height: 28px;
+        font-size: .72rem;
+    }
+    .tsw {
+        width: 58px;
+    }
+    .tsw span {
+        width: 26px;
+        height: 26px;
+    }
+    [data-bs-theme=dark] .tsw span {
+        margin-inline-start: 22px;
+    }
+    .ib {
+        width: 36px;
+        height: 36px;
+    }
+    .tools > * {
+        height: 36px;
+    }
+}
 
+/* 5. Sticky sidebars/TOC: smaller offset on mobile */
+@media (max-width: 1199px) {
+    .side,
+    .toc,
+    .d-gal {
+        top: 90px;
+    }
+}
+@media (max-width: 767px) {
+    .side,
+    .toc,
+    .d-gal {
+        position: static;
+        top: auto;
+    }
+}
+
+/* 6. Carousel cards: fluid width on small screens */
+.cc {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(300px, 78vw);
+    height: min(410px, 62vh);
+}
+@media (max-width: 640px) {
     .cc {
-        width: min(230px, 75vw);
-        height: 340px;
+        width: min(230px, 82vw);
+        height: min(360px, 60vh);
         left: 50%;
         transform: translateX(-50%);
     }
-
-    .box {
-        padding: 1.2rem;
+    .cf {
+        height: 380px;
     }
-
-    .fb {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-    }
-
-    .fcta {
-        padding: 1.3rem;
-    }
-
-    .tools {
-        gap: .25rem !important;
+}
+@media (max-width: 420px) {
+    .cf {
+        height: 340px;
     }
 }
 
-/* Small mobile */
-@media (max-width: 375px) {
-
-    .tx h1,
-    .hero h1 {
-        font-size: 1.7rem;
+/* 7. Hero slider text & arrows */
+@media (max-width: 767px) {
+    .hs {
+        min-height: 100svh;
+        height: auto;
     }
+    .sl {
+        position: absolute;
+        padding-inline: 1rem;
+    }
+    .hs .tx {
+        padding-top: 6rem;
+        padding-inline: 1rem;
+    }
+    .tx h1,
+    .hero h1,
+    .hs .tx h1 {
+        font-size: clamp(1.6rem, 7vw, 2.2rem);
+        max-width: 100%;
+    }
+    .hn {
+        bottom: 1.25rem;
+        gap: .5rem;
+        padding-inline: .75rem;
+    }
+    .hn button {
+        font-size: .72rem;
+    }
+    .hn b {
+        margin-bottom: .35rem;
+    }
+    .ar {
+        top: auto;
+        bottom: 5.5rem;
+        width: 40px;
+        height: 40px;
+    }
+}
 
+/* 8. Section padding on mobile */
+@media (max-width: 767px) {
+    section {
+        padding: 3.5rem 0;
+    }
+    .ah,
+    .a2,
+    .x1,
+    .c1,
+    .bn,
+    .ch,
+    .ed,
+    .s-hero,
+    .c-hero,
+    .d-top {
+        padding-top: 7.5rem;
+        padding-bottom: 2.5rem;
+    }
+    .a-hero {
+        padding: 7rem 0 2rem;
+    }
+    .v-hero {
+        min-height: 80vh;
+    }
+}
+
+/* 9. Talk / contact form */
+@media (max-width: 991px) {
+    .talk {
+        margin: 1rem;
+        padding: 1.5rem;
+        border-radius: 22px;
+    }
+}
+@media (max-width: 575px) {
+    .talk {
+        margin: .5rem;
+        padding: 1.1rem;
+        border-radius: 18px;
+    }
+    .talk > p:not([role]) {
+        font-size: 1.05rem;
+        line-height: 2.2;
+    }
+    .talk input,
+    .talk select {
+        font-size: 1rem;
+        max-width: 100%;
+    }
+    .sp aside {
+        padding: 2rem 1rem;
+    }
+    .sp aside a {
+        padding: .8rem;
+        font-size: .95rem;
+    }
+    .sp aside a i {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* 10. Split sections */
+@media (max-width: 991px) {
+    .split {
+        flex-direction: column;
+        min-height: 0;
+    }
+    .split article {
+        min-height: 280px;
+        padding: 1.5rem;
+    }
+    .a-wall {
+        height: 340px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .a-wall .a-col:nth-child(3) {
+        display: none;
+    }
+    .a-strips,
+    .d-rel {
+        flex-direction: column;
+        height: auto;
+        gap: .6rem;
+    }
+    .a-strips a,
+    .d-rel a {
+        min-height: 200px;
+    }
+}
+
+/* 11. Orbit / v-orbit */
+.v-orbit {
+    width: min(520px, 86vw);
+    max-width: 100%;
+}
+.v-rg a {
+    width: clamp(64px, 18vw, 110px);
+    height: clamp(64px, 18vw, 110px);
+    margin: calc(clamp(64px, 18vw, 110px) / -2);
+    transform: rotate(var(--a)) translateY(calc(min(520px, 86vw) / -2)) rotate(calc(var(--a) * -1));
+}
+.v-rg a span {
+    font-size: clamp(.55rem, 1.8vw, .75rem);
+}
+.v-rg a i {
+    font-size: clamp(1rem, 3vw, 1.6rem);
+}
+
+/* 12. Year hero (y-hero) */
+@media (max-width: 991px) {
+    .y-hero {
+        grid-template-columns: 1fr;
+        padding-top: 90px;
+        min-height: 0;
+    }
+    .y-tx {
+        padding: 2rem 1.2rem;
+    }
+    .y-img {
+        min-height: 260px;
+        clip-path: none;
+    }
+    [dir=rtl] .y-img {
+        clip-path: none;
+    }
+}
+
+/* 13. Hero banners with fixed padding */
+@media (max-width: 767px) {
+    .x1,
+    .c1,
+    .bn {
+        padding: 8rem 0 3rem;
+    }
+    .bn {
+        background-size: cover;
+    }
+    .orb {
+        display: none;
+    }
+}
+
+/* 14. Floating images / rings */
+@media (max-width: 767px) {
+    .float3 {
+        height: 300px;
+        margin-top: 1rem;
+    }
+    .float3 img:nth-child(1) {
+        height: 200px;
+        width: 70%;
+    }
+    .float3 img:nth-child(2) {
+        height: 140px;
+        width: 50%;
+    }
+    .float3 img:nth-child(3) {
+        height: 150px;
+        width: 52%;
+    }
+    .rings {
+        height: 260px;
+        transform: scale(.65);
+        transform-origin: center;
+        margin: -.5rem auto;
+    }
+}
+
+/* 15. Video hero stats */
+@media (max-width: 767px) {
+    .v-stats {
+        grid-template-columns: 1fr 1fr;
+        margin: -40px 1rem 0;
+        padding: .8rem;
+        gap: .5rem;
+    }
+    .v-stats b {
+        font-size: 1.9rem;
+    }
+}
+
+/* 16. Search page (s-hero / s-fly) */
+@media (max-width: 991px) {
+    .s-hero {
+        padding: 10rem 0 4rem;
+    }
+    .s-fly {
+        display: none;
+    }
+    .s-bar {
+        margin-top: -2.5rem;
+        padding: .5rem;
+        gap: .3rem;
+    }
+    .s-bar button {
+        padding: .35rem .8rem;
+        font-size: .85rem;
+    }
+}
+
+/* 17. Contact map overlay */
+@media (max-width: 767px) {
+    .mapw > div {
+        position: static;
+        translate: none;
+        max-width: none;
+        border-radius: 0;
+        padding: 1.2rem;
+    }
+    .mapw iframe {
+        height: 300px;
+    }
+    .c-map iframe {
+        height: 320px;
+    }
+}
+
+/* 18. Bento / mosaic / compact grids */
+@media (max-width: 767px) {
+    .bento.big > :nth-child(4n+1) {
+        grid-column: auto;
+    }
+    .z-bento {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 220px;
+    }
+    .z-bento a:first-child {
+        grid-area: auto;
+    }
+    .w-list {
+        grid-template-columns: 1fr 1fr;
+        gap: .5rem;
+    }
+    .w-list a {
+        padding: .8rem;
+    }
+    .w-list span {
+        display: none;
+    }
+}
+
+/* 19. Process line (y-line) */
+@media (max-width: 575px) {
+    .y-line {
+        gap: .25rem;
+    }
+    .y-line i {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+    .y-line button {
+        font-size: .7rem;
+    }
+    .y-line:before,
+    .y-line:after {
+        top: 21px;
+    }
+}
+
+/* 20. Footer */
+@media (max-width: 767px) {
+    .fcta {
+        padding: 1.25rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    .fb {
+        flex-direction: column;
+        gap: .5rem;
+        text-align: center;
+    }
+    footer {
+        padding: 2.5rem 0 1rem;
+    }
+}
+
+/* 21. Tables & overflow containers */
+@media (max-width: 767px) {
+    .table-responsive,
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* 22. Images: prevent overflow */
+img,
+svg,
+video,
+iframe {
+    max-width: 100%;
+}
+.pic {
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+@media (max-width: 767px) {
+    .pic {
+        height: 240px;
+        border-radius: 18px 60px 18px 18px;
+    }
+    .pic2 {
+        height: 140px;
+        margin-top: -60px;
+    }
+}
+
+/* 23. Accordion (.acc) */
+@media (max-width: 991px) {
+    .acc {
+        flex-direction: column;
+        min-height: 0;
+    }
+    .ac {
+        padding: 1.2rem;
+    }
+    .ac p {
+        opacity: 1;
+    }
+}
+
+/* 24. Horizontal timeline */
+@media (max-width: 767px) {
+    .hz {
+        overflow-x: auto;
+        padding-bottom: .5rem;
+    }
+    .hz > div {
+        min-width: 130px;
+    }
+}
+
+/* 25. Modal / popup safety */
+.modal-dialog {
+    margin: .5rem;
+}
+.modal-content {
+    max-height: 92vh;
+    overflow: auto;
+}
+
+/* 26. Navbar collapse scrolling */
+@media (max-width: 1199px) {
+    .nav-x .navbar-collapse {
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+        padding-bottom: .5rem;
+    }
+}
+
+/* 27. Cards: ensure no fixed widths */
+.sx,
+.vc,
+.s-card,
+.y-card {
+    min-width: 0;
+}
+.sx .bd,
+.vc > div,
+.s-card div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 28. Flp / flip cards touch support */
+.flp {
+    height: clamp(240px, 60vw, 290px);
+}
+@media (hover: none) {
+    .flp:active .fr {
+        transform: rotateY(180deg);
+    }
+    .flp:active .bk2 {
+        transform: rotateY(360deg);
+    }
+}
+
+/* 29. Reduced motion: keep layout stable */
+@media (prefers-reduced-motion: reduce) {
+    .a-col > div,
+    .d-mq > div,
+    .track {
+        animation: none;
+    }
+    .n-wait {
+        opacity: 1;
+        translate: 0 0;
+    }
+    .an {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+/* 30. Very small screens (<=360px) */
+@media (max-width: 360px) {
+    .lsw span {
+        min-width: 22px;
+        font-size: .68rem;
+    }
+    .tsw {
+        width: 50px;
+    }
+    .tsw span {
+        width: 22px;
+        height: 22px;
+    }
+    [data-bs-theme=dark] .tsw span {
+        margin-inline-start: 20px;
+    }
+    .brand {
+        font-size: .92rem;
+    }
+    .logo-img {
+        height: 26px;
+    }
     .go {
-        padding: .65rem 1rem;
+        padding: .5rem 1rem;
+        font-size: .85rem;
+    }
+    .tx h1,
+    .hs .tx h1 {
+        font-size: 1.45rem;
     }
 }
